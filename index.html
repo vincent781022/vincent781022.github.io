@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>現金流盤點｜看懂每月收支與可運用餘額</title>
+<meta name="description" content="用簡單的收支盤點，整理每月收入、房貸與固定支出、生活費和年度支出，估算每月可運用餘額。">
+<style>
+:root{--paper:#f7f1e5;--ink:#234f7d;--text:#26364a;--red:#c44335;--gold:#b7872a;--line:#d7cab4;--card:#fbf7ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:"DFKai-SB","KaiTi","Noto Serif TC",serif;line-height:1.65}
+main{max-width:920px;margin:auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;color:var(--ink);font-size:14px}
+.hero{padding:50px 0 30px}
+.eyebrow{color:var(--gold);font-size:16px;letter-spacing:.12em}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.25;color:var(--ink);margin:12px 0 18px}
+.underline{height:5px;max-width:620px;background:var(--red);border-radius:99px;transform:rotate(-.6deg);margin:0 0 24px}
+.lead{font-size:20px;max-width:650px}
+.note{font-size:14px;color:#667284}
+.panel{background:var(--card);border:2px solid var(--gold);padding:24px;border-radius:3px;margin:28px 0;box-shadow:5px 6px 0 rgba(35,79,125,.08)}
+h2{font-size:25px;color:var(--ink);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:15px;color:var(--ink);font-weight:700}
+input{width:100%;margin-top:7px;padding:13px 14px;border:1px solid #b7a88e;background:#fffdf8;border-radius:4px;font:inherit;font-size:17px;color:var(--text)}
+.small{font-size:13px;color:#697586;margin:5px 0 0}
+button{border:0;background:var(--ink);color:white;padding:13px 20px;font:inherit;font-size:16px;cursor:pointer;border-radius:3px;margin:16px 8px 0 0}
+button.secondary{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.result{margin-top:20px;padding:18px;background:#f4ecda;border-left:5px solid var(--gold);display:none}
+.result strong{font-size:25px;color:var(--ink)}
+.result.negative{border-color:var(--red)}
+.result.negative strong{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{padding:15px;background:#fffdf8;border:1px solid var(--line);color:var(--ink)}
+a{color:var(--ink)}
+.contact{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.contact a{display:inline-block;padding:12px 16px;border:1px solid var(--ink);text-decoration:none;background:#fffdf8}
+footer{border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:#687486}
+@media(max-width:640px){main{padding:20px 16px 48px}.hero{padding-top:32px}.grid,.steps{grid-template-columns:1fr}.panel{padding:18px}.lead{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>@vincent781022</span><span>現金流盤點</span></div>
+<header class="hero">
+<div class="eyebrow">把每月收支，整理成一張清楚的地圖</div>
+<h1>每月有收入，<br>為什麼還是覺得錢不夠？</h1>
+<div class="underline"></div>
+<p class="lead">把房貸、固定支出、生活費和年度大筆支出放在一起看，先看清楚每月現金流，再決定下一步。</p>
+<p class="note">這是自行盤點工具；輸入的數字只在你的瀏覽器中計算，不會傳送或儲存。</p>
+</header>
+<section class="panel">
+<h2>輸入每月收支</h2>
+<div class="grid">
+<label>每月收入（元）<input id="income" type="number" min="0" step="1000" inputmode="numeric" placeholder="例如：60000"></label>
+<label>房貸與其他固定支出（元）<input id="fixed" type="number" min="0" step="100" inputmode="numeric" placeholder="管理費、保險等固定支出"></label>
+<label>分期與貸款月付（元）<input id="installments" type="number" min="0" step="100" inputmode="numeric" placeholder="信用卡分期、貸款等"></label>
+<label>生活支出（元）<input id="living" type="number" min="0" step="100" inputmode="numeric" placeholder="餐飲、交通、日常採買"></label>
+<label>過去一年預計支出合計（元）<input id="annual" type="number" min="0" step="100" inputmode="numeric" placeholder="稅金、保險、旅遊等"></label>
+</div>
+<p class="small">年度支出會除以 12，換算成每月預留金額。</p>
+<button id="calc" type="button">查看盤點結果</button>
+<button id="reset" class="secondary" type="button">清除重填</button>
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+<section>
+<h2>結果可以怎麼看？</h2>
+<div class="steps">
+<div class="step"><b>確認固定支出</b><br>先看每月一定會付出去多少。</div>
+<div class="step"><b>攤開年度支出</b><br>把一年會遇到的支出分攤到每個月，提早預留。</div>
+<div class="step"><b>安排每月餘額</b><br>再依自己的生活與目標，規劃接下來的現金流。</div>
+</div>
+</section>
+<section class="panel">
+<h2>想一起整理下一步嗎？</h2>
+<p>現金流盤點能幫你看清楚收支項目。若想進一步討論房貸與家庭財務安排，可以透過以下方式聯繫 Vincent。</p>
+<div class="contact">
+<a href="https://www.instagram.com/vincent781022/" target="_blank" rel="noopener noreferrer">前往 Instagram 聯繫</a>
+<a href="https://line.me/ti/p/@bvf8998v" target="_blank" rel="noopener noreferrer">前往官方 LINE</a>
+</div>
+</section>
+<footer>本工具提供一般收支整理參考，不構成個人財務建議。實際安排請依自身情況審慎評估。</footer>
+</main>
+<script>
+const ids=["income","fixed","installments","living","annual"];
+const money=n=>new Intl.NumberFormat("zh-TW",{maximumFractionDigits:0}).format(Math.round(n));
+document.getElementById("calc").addEventListener("click",()=>{
+ const vals=Object.fromEntries(ids.map(id=>[id,Number(document.getElementById(id).value)||0]));
+ if(vals.income<=0){document.getElementById("income").focus();return}
+ const reserve=vals.annual/12;
+ const balance=vals.income-vals.fixed-vals.installments-vals.living-reserve;
+ const box=document.getElementById("result");
+ box.style.display="block";
+ box.classList.toggle("negative",balance<0);
+ box.innerHTML='<div>每月預留年度支出：<strong>NT$ '+money(reserve)+'</strong></div><div>估算每月餘額：<strong>NT$ '+money(balance)+'</strong></div><p class="small">這是收入減去已輸入項目的簡單估算。若結果為負，先檢查項目是否重複計算或有遺漏，再調整收支安排。</p>';
+});
+document.getElementById("reset").addEventListener("click",()=>{
+ ids.forEach(id=>document.getElementById(id).value="");
+ const box=document.getElementById("result");
+ box.style.display="none";
+ box.classList.remove("negative");
+ document.getElementById("income").focus();
+});
+</script>
+</body>
+</html>
