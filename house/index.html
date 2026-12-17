@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過戶 vs 繼承比較表｜@vincent781022</title>
+<meta property="og:title" content="過戶 vs 繼承比較表｜@vincent781022">
+<meta property="og:description" content="房子給小孩：現在過戶還是留著繼承？兩種做法的差別">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0B;--card:#141210;--card2:#1B1814;--line:#2C271F;--gold:#C9A04A;--gold2:#E3C27A;--ch:#F3E2B3;--tx:#F4EFE4;--mute:#A89C7E;--dim:#77705F;--red:#D8604F;--ln:#06C755}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#050505;color:var(--tx);overflow-x:clip}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(120,92,40,.28),rgba(10,10,11,0) 55%),var(--bg);box-shadow:0 0 60px rgba(0,0,0,.6)}
+.num{font-family:Montserrat,"Noto Sans TC",sans-serif;font-weight:700}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+header{padding:22px 22px 8px;text-align:center}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:700}
+.top b{color:var(--tx)}
+.tag{margin-top:26px;font-family:Montserrat;font-size:12px;letter-spacing:.45em;color:var(--gold)}
+.codes{margin-top:10px;font-size:clamp(22px,7.2vw,34px);white-space:nowrap;line-height:1.15;letter-spacing:0;background:linear-gradient(180deg,#F6E2A8,#C9A04A 60%,#9C7A30);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:24px;font-weight:900;margin-top:10px;letter-spacing:.04em}
+.lead{font-size:15px;line-height:1.75;color:var(--mute);margin-top:10px}
+
+.pad{padding:10px 16px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.ch b{font-size:18px;font-weight:900}
+.ch span{font-size:12px;color:var(--dim);font-weight:700}
+
+/* chart */
+.chart{display:flex;justify-content:space-around;align-items:flex-end;height:250px;border-bottom:1px solid var(--line);padding-top:30px}
+.col{display:flex;flex-direction:column;align-items:center;width:28%}
+.col .t{font-size:17px;margin-bottom:8px;color:var(--tx)}
+.col.win .t{color:var(--gold2)}
+.bar{width:56px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px 4px 0 0;overflow:hidden}
+.bar i{display:block;width:100%;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.bar .p{background:linear-gradient(180deg,#F6E7BE,#D9C48E)}
+.bar .d{background:linear-gradient(180deg,#D9B25C,#A9832F)}
+.labs{display:flex;justify-content:space-around;padding-top:10px}
+.labs div{width:28%;text-align:center;font-size:16px}
+.lg{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:13px;color:var(--mute);font-weight:700}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-family:Montserrat;font-size:15px;color:var(--gold2)}
+th:first-child,td:first-child{text-align:left;color:var(--mute);font-weight:700;font-size:13px}
+td{font-family:Montserrat,"Noto Sans TC";font-weight:600}
+tr.hl td{color:var(--ch);font-size:15px}
+tr.hl td:first-child{color:var(--tx)}
+.small{font-size:12px;color:var(--dim);line-height:1.7;margin-top:12px}
+
+/* calc */
+.amt{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.amt:focus-within{border-color:var(--gold)}
+.amt label{font-size:15px;font-weight:700;color:var(--mute);flex:none}
+.amt input{flex:1;width:100%;border:0;background:none;color:var(--tx);font:inherit;font-family:Montserrat;font-size:24px;font-weight:700;text-align:right;padding:12px 0;outline:none}
+.amt span{font-size:15px;color:var(--mute);font-weight:700}
+.quick{display:flex;gap:8px;margin-top:10px}
+.quick button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);font-weight:700;font-size:14px}
+.quick button.on{border-color:var(--gold);color:var(--gold2)}
+.res{margin-top:14px}
+.rr{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:6px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rr.h{border-top:0;font-size:12px;color:var(--dim);font-weight:700;padding:0 0 6px}
+.rr div{text-align:right}
+.rr div:first-child{text-align:left;font-family:Montserrat;font-weight:700;color:var(--gold2)}
+.rr .tot{color:var(--ch);font-weight:700;font-family:Montserrat}
+.rr .v{font-family:Montserrat;font-weight:600}
+
+/* pick */
+.qt{font-size:17px;font-weight:900;line-height:1.5}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px;font-weight:700;text-align:left;padding:12px 16px}
+@media(hover:hover){.opt:hover{border-color:var(--gold)}}
+.opt.sel{border-color:var(--gold);background:rgba(201,160,74,.12);color:var(--gold2)}
+.ans{display:none;margin-top:16px;padding:16px;border-radius:14px;background:rgba(201,160,74,.08);border-left:3px solid var(--gold);font-size:15px;line-height:1.75}
+.ans.on{display:block}
+.ans b{color:var(--gold2)}
+
+.note{background:var(--card2);border-radius:18px;padding:20px 18px;margin-bottom:14px}
+.note .t{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.1em}
+.note p{font-size:16px;font-weight:700;line-height:1.75;margin-top:8px}
+.who{display:flex;gap:14px;align-items:flex-start}
+.who .av{width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#F6E2A8,#C9A04A);color:#0A0A0B;font-family:Montserrat;font-weight:700;font-size:22px;display:grid;place-items:center;flex:none}
+.who b{display:block;font-size:17px;font-weight:900}
+.who span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.who p{font-size:15px;line-height:1.65;margin-top:8px;color:var(--tx)}
+.gift{border:1px solid rgba(201,160,74,.5);border-radius:22px;padding:22px 18px 20px;background:linear-gradient(180deg,rgba(201,160,74,.12),rgba(201,160,74,0) 60%),var(--card);margin-bottom:8px}
+.gift h3{font-size:22px;font-weight:900}
+.gift h3 em{font-style:normal;color:var(--gold2)}
+.gift .s{font-size:14px;color:var(--mute);line-height:1.7;margin-top:6px}
+.chk{display:grid;gap:8px;margin:16px 0}
+.chk div{font-size:15px;font-weight:700;display:flex;gap:10px;align-items:center}
+.chk div:before{content:"✓";width:22px;height:22px;border-radius:50%;background:rgba(201,160,74,.2);color:var(--gold2);display:grid;place-items:center;font-size:12px;flex:none}
+.steps{display:grid;gap:8px;margin-bottom:18px;font-size:14px;color:var(--mute)}
+.steps div{display:flex;gap:10px;align-items:center}
+.steps b{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:12px;flex:none;font-family:Montserrat}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:16px;font-size:19px;font-weight:800;text-decoration:none;background:var(--ln);color:#fff;box-shadow:0 10px 26px rgba(6,199,85,.28)}
+.btn:active{transform:scale(.98)}
+footer{padding:18px 22px 30px;font-size:12px;color:var(--dim);text-align:center;line-height:1.8}
+
+.fld{margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;gap:8px;margin-top:4px}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);font-weight:700;font-size:15px}
+.seg button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,160,74,.1)}
+.lbl{font-size:13px;color:var(--mute);font-weight:700;margin:14px 0 6px}
+.amt.sm input{font-size:20px;padding:10px 0}
+.kpi{display:grid;gap:10px;margin-top:16px}
+.kp{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.kp span{font-size:15px;font-weight:700;color:var(--mute)}
+.kp b{font-family:Montserrat,"Noto Sans TC";font-size:22px;color:var(--ch)}
+.kp.hi{border-color:var(--gold);background:rgba(201,160,74,.1)}
+.kp.hi b{color:var(--gold2)}
+.kp.bad b{color:var(--red)}
+.split{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-top:16px;background:var(--card2)}
+.split i{display:block;height:100%;transition:width .6s}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(201,160,74,.08);border-left:3px solid var(--gold);font-size:15px;line-height:1.75}
+.verdict b{color:var(--gold2)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp>div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cmp h4{font-size:16px;font-weight:900;color:var(--gold2);margin-bottom:8px}
+.cmp p{font-size:14px;line-height:1.65;margin-top:6px}
+.cmp p b{color:var(--ch)}
+.cb{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.cb:first-of-type{border-top:0}
+.cb input{width:22px;height:22px;accent-color:#C9A04A;flex:none;margin-top:2px}
+.cb b{display:block;font-size:16px}
+.cb span{display:block;font-size:13px;color:var(--mute);line-height:1.6;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top"><b>@vincent781022</b><span>過戶 vs 繼承比較表</span></div>
+  <div class="tag">H O U S E ・ 傳 承</div>
+  <div class="codes num">過戶 vs 繼承</div>
+  <h1>房子給小孩，差在哪裡</h1>
+  <p class="lead">兩種做法的稅不一樣，<br>回答 3 題，看你家要先注意什麼。</p>
+</header>
+<div class="pad">
+
+  <div class="card">
+    <div class="ch"><b>兩種做法比一比</b><span>2027 年起的額度</span></div>
+    <div class="cmp">
+      <div><h4>現在過戶（贈與）</h4>
+        <p>免稅額：每人每年 <b>273 萬</b>（2026 年 244 萬）</p>
+        <p>小孩的成本：過戶當時的<b>公告現值</b>，通常比市價低</p>
+        <p>持有時間：從<b>過戶那天</b>重新算</p>
+        <p>過世前 2 年內給的，<b>還是算回遺產</b></p></div>
+      <div><h4>留著繼承</h4>
+        <p>遺產稅免稅額 <b>1,492 萬</b></p>
+        <p>爸媽 2016 年後買的：持有時間<b>可以合併算</b></p>
+        <p>爸媽 2015 年底前買的：適用<b>舊制</b>，房屋部分算財產交易所得</p>
+        <p>超過 10 年稅率 <b>15%</b>（新制）</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><b>房地合一稅率</b><span>個人・境內・新制</span></div>
+    <table><tbody>
+      <tr><td>持有 2 年內</td><td>45%</td></tr>
+      <tr><td>2～5 年</td><td>35%</td></tr>
+      <tr><td>5～10 年</td><td>20%</td></tr>
+      <tr class="hl"><td>超過 10 年</td><td>15%</td></tr>
+    </tbody></table>
+    <p class="small">自住房地另有 400 萬免稅、超過部分 10% 的優惠（要符合設籍、持有滿 6 年等條件）。依所得稅法 14-4。繼承併計持有期間依財政部 112-11-02 解釋令。</p>
+  </div>
+  <div class="card">
+    <div class="ch"><b>回答 3 題</b><span>看你家要先注意什麼</span></div>
+    <div class="lbl">1. 爸媽是什麼時候買這間房子？</div>
+    <div class="seg" id="q1"><button data-v="old" class="on">2015 年底前</button><button data-v="new">2016 年後</button></div>
+    <div class="lbl">2. 小孩拿到後，打算多久內賣？</div>
+    <div class="seg" id="q2"><button data-v="2">2 年內</button><button data-v="5">2～5 年</button><button data-v="10" class="on">不會賣</button></div>
+    <div class="lbl">3. 房子的公告現值大約？（房屋評定現值＋公告土地現值）</div>
+    <div class="amt sm fld"><label for="val">公告現值</label><input id="val" type="text" inputmode="decimal" value="600" autocomplete="off"><span>萬</span></div>
+    <div class="verdict" id="vd"></div>
+  </div>
+  
+  <div class="card">
+    <p class="qt">你家現在比較接近哪一種？</p>
+    <div class="opts"><button class="opt" data-k="0">爸媽想早點把房子過給小孩</button><button class="opt" data-k="1">想等以後再說，留著繼承</button><button class="opt" data-k="2">家裡還沒談過，不知道怎麼開口</button></div>
+    <div class="ans" id="ans"></div>
+  </div>
+  <div class="note"><div class="t">VINCENT 的提醒</div><p>提早過戶不一定省到。贈與稅、繼承、之後賣房的稅要一起算，答案每家都不一樣。</p></div>
+  <div class="card who">
+    <div class="av">V</div>
+    <div><b>Vincent（陳博誌）</b><span>現金流與資產配置｜@vincent781022</span><p>幫有房貸壓力、想做資產配置的人，解決現金流與財務焦慮。</p></div>
+  </div>
+  <div class="gift">
+    <h3>免費<em>財務健檢</em></h3>
+    <p class="s">一對一看你的狀況，全程免費，不用先懂投資。</p>
+    <div class="chk"><div>你家的房子適合過戶還是繼承</div><div>贈與稅、遺產稅大概落在多少</div><div>家裡的資產怎麼開始整理</div></div>
+    <div class="steps">
+      <div><b>1</b>加 LINE「Vincent 財商筆記」</div>
+      <div><b>2</b>點選單「免費財務健檢」</div>
+      <div><b>3</b>花 3 分鐘填表，Vincent 親自回覆你</div>
+    </div>
+    <a class="btn" href="https://line.me/R/ti/p/@bvf8998v" target="_blank" rel="noopener">加 LINE 免費財務健檢</a>
+  </div>
+</div>
+<footer>※ 稅額依個案與財政部規定，實際請洽國稅局或會計師<br>內容為一般觀念分享，非稅務或投資建議<br>@vincent781022</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||"").replace(/[^\d.]/g,""));return isNaN(v)?0:v};
+const wan=n=>(Math.round(n*10)/10).toLocaleString("zh-TW")+" 萬";
+const yuan=n=>Math.round(n).toLocaleString("zh-TW")+" 元";
+document.querySelectorAll(".amt input").forEach(i=>i.addEventListener("input",()=>{i.value=i.value.replace(/[^\d.]/g,"").slice(0,7);calc()}));
+document.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));calc()}));
+const seg=id=>$(id).querySelector("button.on").dataset.v;
+
+function calc(){
+  const q1=seg("q1"),q2=+seg("q2"),v=num("val");
+  const out=[];
+  if(v>273) out.push("公告現值 "+wan(v)+" 超過一年的贈與免稅額 273 萬，<b>現在一次過戶通常要繳贈與稅</b>，可以考慮分年。");
+  else out.push("公告現值在 273 萬以內，<b>一年內過戶可以在免稅額內</b>（爸媽兩人各自也有額度）。");
+  if(q2<=2) out.push("過戶後 2 年內賣，持有時間從過戶那天算，<b>房地合一稅率 45%</b>。");
+  else if(q2<=5) out.push("過戶後 2～5 年內賣，<b>稅率 35%</b>。留著繼承的話，持有時間有機會跟爸媽合併算。");
+  else out.push("不打算賣的話，賣的稅先不是重點，<b>重點是贈與稅和遺產稅</b>。");
+  out.push(q1==="old" ? "爸媽 2015 年底前買的，<b>繼承後賣適用舊制</b>。現在過戶的話，小孩之後賣會適用新制。" : "爸媽 2016 年後買的，繼承後賣<b>持有時間可以跟爸媽合併算</b>。");
+  $("vd").innerHTML=out.join("<br><br>");
+}
+const A=[
+ "早點過戶要先算<b>贈與稅、土增稅、契稅</b>，還有小孩以後賣的房地合一稅，不一定比較省。",
+ "留著繼承要看<b>遺產總額有沒有超過 1,492 萬</b>，還有兄弟姊妹之間怎麼分。",
+ "這種事不好開口，可以先<b>把家裡的資產列出來</b>，有了數字，談起來比較容易。"
+];
+calc();
+document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
+  document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===o));
+  $("ans").innerHTML=A[+o.dataset.k]+"<br><br>這一段，可以用下面的免費財務健檢一起看。";
+  $("ans").classList.add("on");
+});
+}
+</script>
+</body>
+</html>
